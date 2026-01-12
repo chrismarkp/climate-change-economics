@@ -1,0 +1,40 @@
+---
+title: "PS1 - Climate Change Econ"
+author: "Christopher Pedersen"
+date: "2024-09-30"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, libraries}
+library(tidyverse)
+```
+
+```{r, reading in dataset}
+global_mean_landocean_monthly <- read.csv("GLB.Ts+dSST.csv")
+global_mean_landocean_monthly <- global_mean_landocean_monthly[0:13] #dropping columns
+```
+
+```{r, converting data}
+# Convert month columns to numeric
+global_mean_landocean_monthly <- global_mean_landocean_monthly %>%
+  mutate(across(-Year, as.numeric))  # Convert all columns except 'Year' to numeric
+
+# Now pivot the data
+long_data <- global_mean_landocean_monthly %>%
+  pivot_longer(cols = -Year,  # This selects all columns except 'Year'
+               names_to = "Month",
+               values_to = "Temperature")
+```
+
+```{r, line graph}
+ggplot(long_data, aes(x = Year, y = Temperature)) +
+  geom_line() +  # Use lines to connect the data points
+  labs(title = "Global Mean Land-Ocean Temperature Deviation (1880-Present)",
+       x = "Year",
+       y = "Temperature Deviation from 1951-1980 Means (°C)") +
+  theme_minimal()
+```

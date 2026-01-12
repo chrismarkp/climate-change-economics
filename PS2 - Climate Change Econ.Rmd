@@ -1,0 +1,61 @@
+---
+title: "PS2 - Climate Change Econ"
+author: "Christopher Pedersen"
+date: "2024-10-17"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(tidyverse)
+```
+
+```{r}
+# Define the functions
+f1 <- function(delta_T) 1 / (1 + 0.002131 * (delta_T^2))
+f2 <- function(delta_T) exp(-0.00212 * (delta_T^2))
+
+# Create a data frame for plotting
+delta_T_values <- seq(0, 15, by = 0.1)
+data <- data.frame(
+  delta_T = delta_T_values,
+  f1 = f1(delta_T_values),
+  f2 = f2(delta_T_values)
+)
+
+# Plot the functions
+ggplot(data, aes(x = delta_T)) +
+  geom_line(aes(y = f1, color = "1/(1 + 0.002131 * delta_T^2)")) +
+  geom_line(aes(y = f2, color = "exp(-0.00212 * delta_T^2)")) +
+  labs(title = "Damage Functions",
+       x = expression(Delta * T),
+       y = "Damage",
+       color = "Damage Functions") +
+  xlim(0, 15) +  # Set x-axis limits
+  theme_minimal()
+```
+
+```{r, graphing against Nordhaus}
+f3 <- function(delta_T) 1 / (1 + 0.006 * (delta_T^2))
+
+data2 <- data.frame(
+  delta_T = delta_T_values,
+  f1 = f1(delta_T_values),
+  f3 = f3(delta_T_values)
+)
+
+# Plot the functions
+ggplot(data2, aes(x = delta_T)) +
+  geom_line(aes(y = f1, color = "1/(1 + 0.002131 * delta_T^2)")) +
+  geom_line(aes(y = f3, color = "1/(1 + 0.006 * delta_T^2)")) +
+  labs(title = "Damage Functions",
+       x = expression(Delta * T),
+       y = "Damage",
+       color = "Damage Functions") +
+  xlim(0, 15) +  # Set x-axis limits
+  theme_minimal()
+```
+
